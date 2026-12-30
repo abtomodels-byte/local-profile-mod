@@ -1,22 +1,20 @@
-name: Build Android Mod
+name: Build Geode Mod
+
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
+  push:
+    branches:
+      - "**"
 
 jobs:
   build:
+    name: Build android64
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - name: Build Geode Mod
-        id: build
-        uses: geode-sdk/build-geode-mod@main
+      - uses: actions/checkout@v7
+
+      - uses: geode-sdk/build-geode-mod-docker@v1
         with:
-          target: Android64
-          sdk: v4.10.0
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: local-profile-mod
-          path: ${{ steps.build.outputs.build-output }}
+          target: android64
+          upload: true
