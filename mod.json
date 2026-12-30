@@ -1,0 +1,12 @@
+{
+	"geode": "4.0.1",
+	"gd": {
+		"android": "2.2074",
+		"win": "2.2074"
+	},
+	"id": "abtomodels.local_profile",
+	"name": "Local Profile",
+	"version": "v1.0.0",
+	"developer": "abtomodels",
+	"description": "Opens local profile stats without an account"
+}
